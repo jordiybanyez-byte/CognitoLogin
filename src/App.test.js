@@ -1,8 +1,17 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import React from "react";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import { useAuth } from "react-oidc-context";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
-});
+function App() {
+  const auth = useAuth();
+
+  return (
+    <div style={{ padding: "2rem" }}>
+      <h1>Proyecto Cognito Login</h1>
+      {auth.isAuthenticated ? <Dashboard /> : <Login />}
+    </div>
+  );
+}
+
+export default App;
