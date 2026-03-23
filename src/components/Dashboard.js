@@ -32,3 +32,15 @@ function Dashboard() {
 }
 
 export default Dashboard;
+
+/*signOutRedirect: Esta función es para redirigir al usuario a la página de logout de Amazon Cognito para cerrar la sesión de manera completa.
+clientId: El ID del cliente que has configurado en Amazon Cognito.
+logoutUri: La URL a la que el usuario será redirigido después de hacer logout (en este caso es localhost:3000, pero puedes cambiarlo).
+cognitoDomain: La URL de tu dominio de Cognito, que es la que provee el servicio de autenticación.
+
+Lo que hace esta función es construir una URL de logout, redirigiendo al usuario a Cognito para que cierre sesión de manera completa.
+Email: Muestra el correo electrónico del usuario autenticado (auth.user?.profile.email).
+Tokens: Muestra los tokens (ID Token, Access Token, Refresh Token) que se obtuvieron al autenticar al usuario. Los tokens son importantes para realizar llamadas autenticadas a APIs.
+Botones:
+Logout local: Al hacer clic, llama a auth.removeUser(), que elimina la información del usuario de la aplicación (logout solo a nivel local).
+Logout completo: Al hacer clic, redirige al usuario a la página de logout de Cognito, donde se hace el logout completo.*/
