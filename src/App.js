@@ -1,17 +1,29 @@
 import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
-import { useAuth } from "react-oidc-context";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 import "./App.css";
 
 function App() {
-  const auth = useAuth();
-
   return (
-    <div className="container">
-      <h1>ReactWebProject</h1>
-      {auth.isAuthenticated ? <Dashboard /> : <Login />}
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route 
+          path="/dashboard" 
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="*" 
+          element={<Navigate to="/dashboard" replace />} 
+        />
+      </Routes>
+    </Router>
   );
 }
 
